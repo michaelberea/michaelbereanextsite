@@ -141,7 +141,8 @@ p {
 
 /* ---------- portrait ---------- */
 
-/* Color photos fight the palette. Grayscale and multiply drop them into it. */
+/* Shown in full color, Michael's call (Dec 2026). The earlier grayscale and
+   multiply treatment is gone on purpose; don't put it back without asking. */
 .portrait {
   margin: 0;
 }
@@ -152,8 +153,6 @@ p {
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.06);
-  mix-blend-mode: multiply;
 }
 
 @media (max-width: 52rem) {

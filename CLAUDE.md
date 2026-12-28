@@ -95,6 +95,9 @@ Libre Franklin has **no width axis**. Never add `font-variation-settings: "wdth"
 - Motion is minimal: one sweep on the masthead rule, a padding shift on entry
   hover. Nothing else. `prefers-reduced-motion` is fully handled. Keep it
   that way.
+- The portrait runs in **full color**. It used to carry a grayscale and
+  multiply treatment; Michael asked for color in Dec 2026. Don't reapply the
+  filter without asking.
 - Body copy is capped at `--measure` (34rem). Don't let prose run full width.
 - The **manifest** (the ruled key/value list used for skills and education) is
   the signature element. Don't dilute it.
