@@ -1,5 +1,11 @@
 # Plain static site. No build step: Netlify serves the repo root as-is.
+#
+# `command = ""` must stay. Leaving it out does NOT mean "no build": Netlify
+# falls back to the build command configured in its own UI, which for this
+# site was still `npm run build` from the Next.js days. That script no longer
+# exists, so the deploy fails and the old build stays live.
 [build]
+  command = ""
   publish = "."
 
 [[headers]]
