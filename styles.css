@@ -1,22 +1,19 @@
 /* ============================================================
-   michaelberea.com — design tokens
-   Palette: Kenosha harbor — limestone, slate ink, oxidized copper, brass
+   michaelberea.com, design tokens
+   Palette: Kenosha harbor. Limestone, slate ink, oxidized copper, brass.
+   Plain CSS, no build step. See CLAUDE.md before changing anything here.
    ============================================================ */
 
 :root {
   --ink: #16212b;
   --ink-soft: #24333f;
   --paper: #e9eae5;
-  --paper-raised: #f4f4f0;
   --slate: #5a6b78;
   --patina: #2f6b5c;
-  --patina-lift: #3d8873;
   --brass: #b98a2e;
   --rule: rgba(22, 33, 43, 0.14);
-  --rule-strong: rgba(22, 33, 43, 0.28);
-  --rule-patina: rgba(47, 107, 92, 0.32);
 
-  --display: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --display: "Libre Franklin", "Helvetica Neue", sans-serif;
   --body: "Newsreader", Georgia, serif;
   --mono: "IBM Plex Mono", ui-monospace, monospace;
 
@@ -33,7 +30,6 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
 }
 
 body {
@@ -47,7 +43,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Faint limestone grain — sits behind everything, never intercepts input */
+/* Faint limestone grain. Sits behind everything, never intercepts input. */
 body::before {
   content: "";
   position: fixed;
@@ -55,10 +51,7 @@ body::before {
   pointer-events: none;
   z-index: 0;
   opacity: 0.5;
-  background-image: radial-gradient(
-    rgba(22, 33, 43, 0.045) 1px,
-    transparent 1px
-  );
+  background-image: radial-gradient(rgba(22, 33, 43, 0.045) 1px, transparent 1px);
   background-size: 4px 4px;
 }
 
@@ -78,8 +71,7 @@ a {
 
 h1,
 h2,
-h3,
-h4 {
+h3 {
   font-family: var(--display);
   font-weight: 700;
   line-height: 1.06;
@@ -92,26 +84,16 @@ p {
   max-width: var(--measure);
 }
 
-.eyebrow {
-  font-family: var(--mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.19em;
-  text-transform: uppercase;
-  color: var(--slate);
-  margin: 0 0 1.4rem;
-  display: block;
-}
-
 .lede {
-  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
-  line-height: 1.5;
+  font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+  line-height: 1.55;
   color: var(--ink-soft);
 }
 
 /* ---------- masthead ---------- */
 
 .masthead {
-  padding-top: clamp(4.5rem, 13vw, 8.5rem);
+  padding-top: clamp(3.5rem, 11vw, 7rem);
   padding-bottom: clamp(3rem, 7vw, 5rem);
 }
 
@@ -131,10 +113,10 @@ p {
   height: 2px;
   background: var(--patina);
   transform-origin: left;
-  margin-bottom: 1.75rem;
+  margin-bottom: 2rem;
+  animation: sweep 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) 0.1s both;
 }
 
-/* Manifest sits left, portrait right. Portrait column collapses first. */
 .masthead__lower {
   display: grid;
   grid-template-columns: 1fr minmax(0, 15rem);
@@ -142,6 +124,24 @@ p {
   align-items: start;
 }
 
+/* Contact links, set as plain text. No chips, no icons. */
+.links {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  line-height: 2;
+}
+
+.links a {
+  color: var(--patina);
+  text-underline-offset: 3px;
+}
+
+/* ---------- portrait ---------- */
+
+/* Color photos fight the palette. Grayscale and multiply drop them into it. */
 .portrait {
   margin: 0;
 }
@@ -152,15 +152,8 @@ p {
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-}
-
-.portrait figcaption {
-  font-family: var(--mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--slate);
-  margin-top: 0.7rem;
+  filter: grayscale(1) contrast(1.06);
+  mix-blend-mode: multiply;
 }
 
 @media (max-width: 52rem) {
@@ -173,102 +166,14 @@ p {
   }
 }
 
-/* Manifest: the signature. A harbor-board listing of what he actually does. */
-.manifest {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--rule-patina);
-}
-
-.manifest li {
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: 1rem;
-  align-items: baseline;
-  padding: 0.85rem 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.manifest dt,
-.manifest .manifest__key {
-  font-family: var(--mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--patina);
-  white-space: nowrap;
-}
-
-.manifest .manifest__val {
-  font-size: 1.0625rem;
-  color: var(--ink-soft);
-}
-
-@media (max-width: 34rem) {
-  .manifest li {
-    grid-template-columns: 1fr;
-    gap: 0.2rem;
-  }
-}
-
-/* ---------- nav ---------- */
-
-.topbar {
-  position: relative;
-  z-index: 3;
-  border-bottom: 1px solid var(--rule-patina);
-  background: var(--paper);
-}
-
-.topbar__inner {
-  max-width: var(--shell);
-  margin: 0 auto;
-  padding: 0.9rem var(--gutter);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.topbar__mark {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.topbar__links {
-  display: flex;
-  gap: clamp(0.9rem, 3vw, 1.75rem);
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.topbar__links a {
-  text-decoration: none;
-  color: var(--slate);
-  padding-bottom: 2px;
-  border-bottom: 1px solid transparent;
-  transition: color 0.18s ease, border-color 0.18s ease;
-}
-
-.topbar__links a:hover,
-.topbar__links a:focus-visible {
-  color: var(--patina);
-  border-bottom-color: var(--patina);
-}
-
 /* ---------- sections ---------- */
 
+/* Vertical padding only. A `padding: X 0` shorthand here would override the
+   horizontal gutter these elements inherit from .shell and let the text run
+   into the screen edge on phones. */
 .band {
-  padding-top: clamp(3.25rem, 8vw, 6rem);
-  padding-bottom: clamp(3.25rem, 8vw, 6rem);
+  padding-top: clamp(3rem, 7vw, 5rem);
+  padding-bottom: clamp(3rem, 7vw, 5rem);
   border-top: 1px solid var(--rule);
 }
 
@@ -278,20 +183,52 @@ p {
   border-top: none;
 }
 
-.band--ink .eyebrow {
-  color: var(--brass);
-}
-
-.band--ink p {
-  color: rgba(233, 234, 229, 0.82);
-}
-
 .band__head {
   font-size: clamp(1.65rem, 4.6vw, 2.6rem);
-  margin-bottom: 1.75rem;
+  margin-bottom: 2rem;
 }
 
-/* ---------- entries (projects, roles, posts) ---------- */
+/* ---------- manifest (skills, education) ----------
+   The harbor-board list. The signature element of the site. */
+
+.manifest {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.manifest li {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.manifest__key {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--patina);
+  white-space: nowrap;
+}
+
+.manifest__val {
+  color: var(--ink-soft);
+  max-width: var(--measure);
+}
+
+@media (max-width: 40rem) {
+  .manifest li {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+}
+
+/* ---------- entries (websites) ---------- */
 
 .entries {
   list-style: none;
@@ -333,8 +270,7 @@ p {
 .entry__meta {
   font-family: var(--mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.1em;
   color: var(--slate);
   white-space: nowrap;
 }
@@ -346,23 +282,20 @@ p {
   max-width: var(--measure);
 }
 
-.entry__stack {
-  grid-column: 1 / -1;
-  margin: 0.7rem 0 0;
-  font-family: var(--mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  color: var(--patina);
-}
-
-/* ---------- role blocks ---------- */
+/* ---------- roles ---------- */
 
 .role {
   padding: 1.75rem 0;
   border-bottom: 1px solid var(--rule);
   display: grid;
-  grid-template-columns: 9rem 1fr;
+  /* Wide enough to hold "Jun 2023 to Oct 2023" on one line, so the year
+     never orphans. Date ranges spell out "to"; CLAUDE.md bans en dashes. */
+  grid-template-columns: 11rem 1fr;
   gap: 1.5rem;
+}
+
+.role:first-of-type {
+  border-top: 1px solid var(--rule);
 }
 
 .role__when {
@@ -398,7 +331,7 @@ p {
 }
 
 .role li {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
 }
 
 @media (max-width: 40rem) {
@@ -408,86 +341,11 @@ p {
   }
 }
 
-/* ---------- tag rail ---------- */
-
-.rail {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  list-style: none;
-  padding: 0;
-  margin: 1.5rem 0 0;
-}
-
-.rail li {
-  font-family: var(--mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  padding: 0.32rem 0.6rem;
-  border: 1px solid var(--rule-strong);
-  color: var(--ink-soft);
-}
-
-.band--ink .rail li {
-  border-color: rgba(233, 234, 229, 0.28);
-  color: rgba(233, 234, 229, 0.85);
-}
-
-/* ---------- prose (blog posts) ---------- */
-
-.prose {
-  max-width: var(--measure);
-}
-
-.prose h2 {
-  font-size: 1.5rem;
-  margin: 2.25rem 0 0.75rem;
-}
-
-.prose h3 {
-  font-size: 1.2rem;
-  margin: 1.75rem 0 0.5rem;
-}
-
-.prose blockquote {
-  margin: 1.5rem 0;
-  padding-left: 1.1rem;
-  border-left: 2px solid var(--patina);
-  color: var(--ink-soft);
-  font-style: italic;
-}
-
-.prose code {
-  font-family: var(--mono);
-  font-size: 0.85em;
-  background: rgba(22, 33, 43, 0.07);
-  padding: 0.12em 0.35em;
-}
-
-.prose pre {
-  background: var(--ink);
-  color: var(--paper);
-  padding: 1rem;
-  overflow-x: auto;
-  font-size: 0.85rem;
-}
-
-.prose pre code {
-  background: none;
-  padding: 0;
-}
-
-.prose a {
-  color: var(--patina);
-  text-underline-offset: 3px;
-}
-
 /* ---------- contact ---------- */
 
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
   gap: 1px;
   background: rgba(233, 234, 229, 0.2);
   border: 1px solid rgba(233, 234, 229, 0.2);
@@ -523,14 +381,15 @@ p {
 
 .contact-grid .v {
   font-family: var(--display);
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: var(--paper);
+  word-break: break-word;
 }
 
 /* ---------- footer ---------- */
 
 .foot {
-  border-top: 1px solid var(--rule-patina);
+  border-top: 1px solid var(--rule);
   padding-top: 2rem;
   padding-bottom: 3rem;
   font-family: var(--mono);
@@ -544,40 +403,12 @@ p {
   flex-wrap: wrap;
 }
 
-.foot a {
-  text-decoration: none;
-}
-
-.foot a:hover {
-  color: var(--patina);
-}
-
-/* ---------- motion ---------- */
-
-.rise {
-  opacity: 0;
-  transform: translateY(14px);
-  animation: rise 0.72s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
-}
-
-.rise-1 { animation-delay: 0.04s; }
-.rise-2 { animation-delay: 0.13s; }
-.rise-3 { animation-delay: 0.22s; }
-.rise-4 { animation-delay: 0.31s; }
-
-@keyframes rise {
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.sweep {
-  transform: scaleX(0);
-  animation: sweep 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) 0.16s forwards;
-}
+/* ---------- motion and focus ---------- */
 
 @keyframes sweep {
+  from {
+    transform: scaleX(0);
+  }
   to {
     transform: scaleX(1);
   }
@@ -611,15 +442,32 @@ p {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
 
-  .rise {
-    opacity: 1;
+  .masthead__rule {
     transform: none;
   }
+}
 
-  .sweep {
-    transform: none;
+@media print {
+  body::before,
+  .skip,
+  .portrait {
+    display: none;
+  }
+
+  .band--ink {
+    background: none;
+    color: var(--ink);
+  }
+
+  .contact-grid a,
+  .contact-grid .v {
+    background: none;
+    color: var(--ink);
+  }
+
+  .contact-grid .k {
+    color: var(--slate);
   }
 }

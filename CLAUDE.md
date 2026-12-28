@@ -1,62 +1,81 @@
 # michaelberea.com
 
-Personal site for Michael Berea — software engineer (credit union core banking),
-owner of Badger Stump Grinding, writer. Kenosha, Wisconsin.
+Personal site for Michael Berea. Full stack software engineer in Kenosha,
+Wisconsin. One page: resume and the websites he has built.
 
-Rebuilt July 2026, replacing a 2023 placeholder page.
+Rebuilt December 2026 as plain HTML, CSS and JavaScript, replacing a Next.js
+version. Simplification was deliberate. Don't add a framework back.
 
 ## Stack
 
-Next.js 14 App Router · static export (`output: 'export'`) · deployed to Netlify
-from GitHub `michaelberea/michaelbereanextsite`, branch `master`.
+**Plain HTML, CSS and JavaScript. No dependencies, no build step, no
+framework.** Deployed to Netlify from GitHub `michaelberea/michaelbereanextsite`,
+branch `master`, which serves the repo root as-is.
 
 ```bash
-npm install
-npm run dev      # localhost:3000
-npm run build    # static output to out/
+open index.html        # that's it, no server needed
+python3 -m http.server # or serve the folder if you want absolute paths to work
+npm run lint:ai        # check for AI-built tells before committing
 ```
 
-Push to `master` triggers the Netlify build. Domain and DNS are on Netlify
-(NS1 nameservers) — nothing about DNS should ever need to change.
+Push to `master` triggers the Netlify deploy. Domain and DNS are on Netlify
+(NS1 nameservers). Nothing about DNS should ever need to change.
 
 ## Hard constraints
 
-- **Static export only.** No server components that fetch at runtime, no route
-  handlers, no middleware, no `next/image` optimization (`unoptimized: true`).
-- **Do not use `next/font`.** It requires network access at build time and has
-  caused build failures. Fonts load via `<link>` to Google Fonts in
-  `app/layout.js`. Keep it that way.
-- **`optimizeFonts: false`** in `next.config.js` — leave it.
-- **No `@netlify/plugin-nextjs`.** Static export produces a plain folder; the
-  runtime plugin conflicts with it.
-- `trailingSlash: true`, so internal links need the trailing slash: `/work/`.
+- **No framework, no build step, no package dependencies.** `package.json`
+  exists only to hold the lint script. If something seems to need React,
+  Next.js or a bundler, it doesn't.
+- **No `node_modules` in the deploy.** Netlify runs no build command.
+- Fonts load via `<link>` to Google Fonts in `index.html`. Keep it that way.
+- Absolute paths (`/styles.css`, `/portrait.jpg`) so the page works from the
+  domain root. Opening `index.html` straight off disk will miss them; serve
+  the folder instead.
 
 ## File map
 
 | What | Where |
 |---|---|
-| All page copy, projects, roles, contact links | `lib/site.js` |
-| Blog posts (markdown + frontmatter) | `content/posts/*.md` |
-| Post loading, sorting, draft filtering | `lib/posts.js` |
-| Design tokens, every style rule | `app/globals.css` |
-| Nav items, metadata, font `<link>` | `app/layout.js` |
-| Static assets (currently empty) | `public/` |
+| The entire site: all copy and markup | `index.html` |
+| Every style rule and design token | `styles.css` |
+| Footer year, the only script | `script.js` |
+| Portrait, OG image, icons | `portrait.jpg`, `og.jpg`, `favicon.svg`, `apple-touch-icon.png` |
+| Deploy config and headers | `netlify.toml` |
+| Anti-AI-tell check | `scripts/lint-ai-tells.mjs` |
+| Why the site reads the way it does | `docs/AI-TELL-AUDIT.md` |
 
-Content edits should almost always be `lib/site.js` or a markdown file — not
-component files. That separation is deliberate; preserve it.
+There is no content file and no CMS. Copy edits happen in `index.html`.
+
+## What goes on the site
+
+The page mirrors the resume and nothing else. Keep it that way.
+
+- **Experience:** only roles on the current resume, with the resume's own
+  bullets. Four employers: Quorum, Skyla, Educators, ATC.
+- **Websites:** only southportwebco.com and dadlifts.fitness (both on the
+  resume), plus the two sites built for Myles through Southport Web Co:
+  platinumtileandstone.com and platinumrestorationwi.com. Nothing else.
+- **Skills and education:** straight from the resume.
+- The phone number on the resume is deliberately **not** on the site. The
+  site is fully indexed, and a personal cell would be scraped.
+- No blog, no `/now` page, no stump grinding business, no client work beyond
+  the four sites above. All of that was removed on purpose in Dec 2026.
+
+Don't invent work, dates, clients or metrics. If the resume doesn't say it,
+it doesn't go on the page.
 
 ## Design system
 
-Palette is Kenosha harbor — limestone paper, slate ink, oxidized copper accent,
-brass on dark bands. Tokens live in `:root` in `app/globals.css`.
+Palette is Kenosha harbor: limestone paper, slate ink, oxidized copper accent,
+brass on the dark band. Tokens live in `:root` in `styles.css`.
 
 ```
---ink #16212b   --paper #e9eae5   --paper-raised #f4f4f0
+--ink #16212b   --paper #e9eae5
 --slate #5a6b78 --patina #2f6b5c  --brass #b98a2e
 ```
 
-Type: **Libre Franklin** (display, 700–800, tight tracking) / **Newsreader**
-(body serif) / **IBM Plex Mono** (labels, eyebrows, metadata — always uppercase,
+Type: **Libre Franklin** (display, 700 to 800, tight tracking) / **Newsreader**
+(body serif) / **IBM Plex Mono** (datelines and metadata only, uppercase,
 letter-spaced ~0.16em).
 
 Libre Franklin has **no width axis**. Never add `font-variation-settings: "wdth"`.
@@ -64,50 +83,75 @@ Libre Franklin has **no width axis**. Never add `font-variation-settings: "wdth"
 ### Rules to hold
 
 - One accent color doing real work. Patina for links and interactive states,
-  brass only on dark bands. Don't introduce a third.
-- Hairline rules (`--rule`) separate sections. No card shadows, no border-radius
-  anywhere. The design is flat and ruled on purpose.
-- Motion is minimal: staggered `.rise` on page load, `.sweep` on the masthead
-  rule, padding shift on entry hover. Nothing else. `prefers-reduced-motion` is
-  fully handled — keep it that way.
+  brass only on the dark band. Don't introduce a third.
+- Hairline rules (`--rule`) separate sections. No card shadows, no
+  border-radius anywhere. The design is flat and ruled on purpose.
+- Motion is minimal: one sweep on the masthead rule, a padding shift on entry
+  hover. Nothing else. `prefers-reduced-motion` is fully handled. Keep it
+  that way.
 - Body copy is capped at `--measure` (34rem). Don't let prose run full width.
-- The **manifest** (the harbor-board list under the name) is the signature
-  element. It's what makes the page memorable. Don't dilute it.
+- The **manifest** (the ruled key/value list used for skills and education) is
+  the signature element. Don't dilute it.
+- **Vertical padding on `.band`, `.foot` and `.masthead` must use
+  `padding-top` / `padding-bottom`, never the `padding: X 0` shorthand.** The
+  shorthand silently overrides the horizontal gutter those elements inherit
+  from `.shell` and dumps the text against the screen edge on phones. This
+  bug has been introduced twice. Don't make it three.
 
 ### Voice
 
-Plain, direct, specific. Concrete nouns over abstractions. No marketing
-register, no "passionate about," no em-dashes whatsoever. If a
-sentence could appear on any engineer's site, it's wrong. Michael's own
-phrasing beats polished template language every time — when in doubt, keep his.
+Plain, direct, specific. Concrete nouns over abstractions. Minimal wording:
+the resume's facts, not prose about them. No marketing register, no
+"passionate about," no em dashes whatsoever. If a sentence could appear on
+any engineer's site, it's wrong. Michael's own phrasing beats polished
+template language every time. When in doubt, keep his.
+
+## Don't let it look AI-built
+
+Same standard as the Platinum Restoration site. The research behind it is in
+that repo's `docs/DESIGN-AUDIT.md`; this site's own audit is in
+`docs/AI-TELL-AUDIT.md`. The rules are enforced by
+`scripts/lint-ai-tells.mjs`. Run `npm run lint:ai` before every commit.
+
+**Never put on the page:**
+
+- a small all-caps letter-spaced label above a heading (the "eyebrow")
+- middle-dot separators (`·`). Use commas
+- arrows appended to link text
+- em dashes or en dashes anywhere in copy, including date ranges: write
+  "Jun 2023 to Oct 2023"
+- pills, chips, status dots, big-number stat strips, icon-in-a-circle cards,
+  01/02/03 numbered circles, accent bars on cards
+- "Read more" / "Learn more" / "Click here". Link text says where it goes
+- Title Case On Every Heading (sentence case; job titles are proper nouns)
+- more than one question headline per page
+
+**Copy constructions to avoid** (the lint can't catch these; you have to):
+
+- the rule of three, especially with a joke or reversal as the third item
+- negative parallelism: "X, not Y", "not just X but Y", "rather than"
+- the brag setup: "not many people can do this. I can."
+- the trailing reversal: "..., which is slower and better than it sounds"
+- slogans and vague promises. Replace each with a fact.
+
+**What actually keeps it from reading as generated** is the specifics an AI
+can't invent: real employers and dates, the real portrait, named sites, the
+county. Those are the asset. Don't trade them for polish.
 
 ## Open tasks
 
-- [ ] **Photos.** The masthead slot is built (`.portrait` in `globals.css`,
-      beside the manifest, grayscale + multiply already applied in CSS).
-      `public/portrait.jpg` is a generated placeholder — shoot one
-      environmental portrait (garage / Nighthawk / stump grinder) at 4:5,
-      drop it in at the same path, and update `portrait.alt` in `lib/site.js`.
-      Hand it a normal color photo; the CSS does the treatment. Skip project
-      screenshots — they read as filler.
-- [x] **OG image** — `public/og.jpg`, 1200×630, name in Libre Franklin 800 on
-      `--ink` with a brass eyebrow and a mono footer rule. Wired into
-      `metadata.openGraph.images` and `twitter.images` in `app/layout.js`.
-- [ ] **Favicon** — `public/favicon.ico` plus an apple-touch-icon.
-- [ ] `site.email` in `lib/site.js` is a placeholder. Set it or drop the
-      contact entry.
-- [ ] Several `projects[].href` values are empty strings — fill or leave (empty
-      renders as non-clickable, which is handled).
-- [ ] `site.church.url` is empty (CrossWay Community Church).
-- [ ] `content/posts/legacy-seam.md` is a stub with `draft: true`. Finish or
-      delete.
-- [ ] `public/` is empty so git never committed it. It'll appear with the first
-      asset.
+- [ ] `og.jpg` still says "Software engineer / Kenosha, Wisconsin". Fine as
+      is, but it predates the resume rewrite if the title ever changes.
+- [ ] No structured data (`JSON-LD` `Person`). Worth adding if search
+      presence matters.
 
-## Deliberate decisions — don't undo without asking
+## Deliberate decisions, don't undo without asking
 
+- Plain HTML, CSS and JS. No framework, no build step.
 - No analytics. If added, it should be something cookie-free.
 - No newsletter signup, no social embeds, no CMS.
+- No phone number on the page.
 - Nothing about political ambitions or job searching appears on the site.
-- Kids are referenced in the manifest but never named or pictured. The site is
-  fully indexed (sitemap + robots), so this is a privacy call, not an oversight.
+- Kids are not named or pictured. The site is fully indexed, so this is a
+  privacy call, not an oversight.
+- Leave Claude attribution off commits and PRs in this repo.

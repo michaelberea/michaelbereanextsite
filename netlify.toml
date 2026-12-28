@@ -1,9 +1,6 @@
+# Plain static site. No build step: Netlify serves the repo root as-is.
 [build]
-  command = "npm run build"
-  publish = "out"
-
-[build.environment]
-  NODE_VERSION = "20"
+  publish = "."
 
 [[headers]]
   for = "/*"
@@ -13,6 +10,11 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
 
 [[headers]]
-  for = "/_next/static/*"
+  for = "/*.jpg"
   [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/styles.css"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
