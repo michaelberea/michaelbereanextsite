@@ -10,7 +10,10 @@
 # removed from here: uninstall it under Project configuration. It runs at
 # onPreBuild and rejects `publish = "."` before any build command runs.
 [build]
-  command = ""
+  # A real no-op, not "". Netlify treats an empty string as unset and falls
+  # back to the build command configured in its UI (commandOrigin: ui in the
+  # deploy log). An actual command makes netlify.toml the source of truth.
+  command = "echo 'no build step: static site'"
   publish = "."
 
 [[headers]]
