@@ -1,9 +1,14 @@
 # Plain static site. No build step: Netlify serves the repo root as-is.
 #
-# `command = ""` must stay. Leaving it out does NOT mean "no build": Netlify
-# falls back to the build command configured in its own UI, which for this
-# site was still `npm run build` from the Next.js days. That script no longer
-# exists, so the deploy fails and the old build stays live.
+# `command = ""` must stay. Leaving it out doesn't mean "no build"; Netlify
+# falls back to the build command set in its own UI.
+#
+# If a deploy fails with "Your publish directory is pointing to the base
+# directory of your site. This is not supported for Next.js sites", the
+# @netlify/plugin-nextjs plugin is still installed on the Netlify project.
+# It's installed through the Netlify UI, not from this file, so it cannot be
+# removed from here: uninstall it under Project configuration. It runs at
+# onPreBuild and rejects `publish = "."` before any build command runs.
 [build]
   command = ""
   publish = "."

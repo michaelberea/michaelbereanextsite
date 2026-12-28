@@ -27,6 +27,12 @@ Push to `master` triggers the Netlify deploy. Domain and DNS are on Netlify
   exists only to hold the lint script. If something seems to need React,
   Next.js or a bundler, it doesn't.
 - **No `node_modules` in the deploy.** Netlify runs no build command.
+- **`@netlify/plugin-nextjs` must stay uninstalled on the Netlify project.**
+  It was installed through the Netlify UI, so `netlify.toml` can't remove it.
+  While it's installed, every deploy fails at `onPreBuild` with "Your publish
+  directory is pointing to the base directory of your site", because the
+  plugin insists on a Next.js publish dir and this site publishes the root.
+  This blocked the Dec 2026 rebuild from going live.
 - Fonts load via `<link>` to Google Fonts in `index.html`. Keep it that way.
 - Absolute paths (`/styles.css`, `/portrait.jpg`) so the page works from the
   domain root. Opening `index.html` straight off disk will miss them; serve
